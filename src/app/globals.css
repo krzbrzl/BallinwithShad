@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * DESIGNER PLAYBOOK — start here for global visuals
+ *
+ * 1) Theme & color system
+ *    Edit the `:root` HSL triplets below (hue 0–360, saturation %, lightness %).
+ *    ShadCN primitives read these via Tailwind mappings in `tailwind.config.ts`.
+ *
+ * 2) Shape
+ *    `--radius` controls default rounded corners across buttons, cards, inputs.
+ *
+ * 3) One-off tweaks
+ *    Prefer changing tokens here first. Use Tailwind classes in components second.
+ *    Example in a component: `className="bg-primary"` uses `--primary`.
+ *
+ * 4) Dark mode (optional)
+ *    Uncomment or extend `.dark { ... }` to ship a dark palette.
+ */
+
+@layer base {
+  :root {
+    /* Page canvas */
+    --background: 40 33% 98%;
+    --foreground: 240 12% 12%;
+
+    /* Surfaces sitting on the canvas */
+    --card: 0 0% 100%;
+    --card-foreground: 240 12% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 12% 12%;
+
+    /* Brand accent — tweak hue to re-skin quickly */
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 40 20% 94%;
+    --secondary-foreground: 240 10% 22%;
+
+    --muted: 40 16% 92%;
+    --muted-foreground: 240 6% 40%;
+
+    --accent: 32 96% 95%;
+    --accent-foreground: 24 60% 22%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 40 14% 88%;
+    --input: 40 14% 88%;
+    --ring: 24 95% 53%;
+
+    /* Corner radius ladder used by Tailwind `rounded-*` mappings */
+    --radius: 0.65rem;
+  }
+
+  /*
+  .dark {
+    --background: 240 10% 8%;
+    --foreground: 40 20% 96%;
+    --card: 240 10% 10%;
+    --card-foreground: 40 20% 96%;
+    ...
+  }
+  */
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
